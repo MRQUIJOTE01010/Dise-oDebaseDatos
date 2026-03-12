@@ -1,93 +1,64 @@
--- Aqui creamos los que son las diferentes tablas, desarrollamos las entidades y atributos, mediante este ejercicio tambien 
--- Estuvimos utlizando las claves primarias y foraneas.
+-- Creación de tablas
+-- En este ejercicio se utilizan entidades, atributos, claves primarias y claves foráneas.
 
--- Para Crear tablas 
+-- Tabla CLASE
 CREATE TABLE IF NOT EXISTS CLASE (
-    clase_id INTEGER PRIMARY KEY,
-    Nombre_clase TEXT NOT NULL,
+    clase_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre_clase TEXT NOT NULL,
     dia_semana TEXT NOT NULL,
     horario TEXT NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS INSCRIPCION(
-    inscripcion_id INTEGER PRIMARY KEY,
-    CEDULA INTEGER NOT NULL,
-    CLASE_ID INTEGER NOT NULL,
-    FOREIGN KEY (Cedula) REFERENCES MIEMBRO (clase_id),
-    FOREIGN KEY (CLASE_ID) REFERENCES CLASE (clase_id)
-
+-- Tabla MIEMBRO
+CREATE TABLE IF NOT EXISTS MIEMBRO (
+    cedula TEXT PRIMARY KEY,
+    nombre_completo TEXT NOT NULL,
+    telefono TEXT NOT NULL
 );
 
-CREATE Table IF NOT EXISTS MIEMBRO (
-    Cedula TEXT NOT NULL,
-    nombre_completo INTEGER NOT NULL,
-    telefono INTEGER NOT NULL
-  
+-- Tabla INSCRIPCION (Relaciona miembros con clases)
+CREATE TABLE IF NOT EXISTS INSCRIPCION (
+    inscripcion_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    cedula TEXT NOT NULL,
+    clase_id INTEGER NOT NULL,
+    
+    FOREIGN KEY (cedula) REFERENCES MIEMBRO(cedula),
+    FOREIGN KEY (clase_id) REFERENCES CLASE(clase_id)
 );
---Aqui creamos las entidades y atributos, y luego creamos una lista colocando cada cosa en su lugar.
-INSERT INTO
-    CLASE (Nombre_clase, dia_semana,horario)
-VALUES (
-        'Yoga',
-        'Miercoles',
-        '5pm-7pm'
-    ),
-    (
-        'Spinning',
-        'Jueves',
-        '4pm-6pm'
-    ),
-     
-    (
-        'Zumba',
-        'Viernes',
-        '8am-10am'
-    ),
-    (
-        'Boxeo',
-        'Viernes',
-        '6pm-7pm'
-    ),
-    (
-        'Clases de Fuerza y Tonificación',
-        'Sabdo',
-        '8am-12pm'
-    );
 
-INSERT INTO 
-INSCRIPCION (Cedula, clase_id)
+-- Insertar datos en CLASE
+INSERT INTO CLASE (nombre_clase, dia_semana, horario) VALUES
+('Yoga', 'Miercoles', '5pm-7pm'),
+('Spinning', 'Jueves', '4pm-6pm'),
+('Zumba', 'Viernes', '8am-10am'),
+('Boxeo', 'Viernes', '6pm-7pm'),
+('Clases de Fuerza y Tonificación', 'Sabado', '8am-12pm');
 
-VALUES (
-    '023-452-**69'
-    ),
-    (
-    '023-485-**82'
-     ),
-    ('406-2568-**52'
-    ),
-    ('406-0235-**45'
-    ),
-    ('023-4582-**11'
-    );
+-- Insertar datos en MIEMBRO
+INSERT INTO MIEMBRO (cedula, nombre_completo, telefono) VALUES
+('0234520069','Michael Valdemar','8093250099'),
+('0234850082','Bladimir Aquino','8094563215'),
+('4062568052','Elizabeth Vasquez','8298462653'),
+('4060235045','Maria Pimentel','8492568575'),
+('0234582011','Ana Esther Peralta','8095629686');
 
-INSERT INTO 
-MIEMBRO (Cedula, nombre_completo, telefono)
+-- Insertar datos en INSCRIPCION
+INSERT INTO INSCRIPCION (cedula, clase_id) VALUES
+('0234520069',1),
+('0234850082',2),
+('4062568052',3),
+('4060235045',4),
+('0234582011',5);
 
-VALUES
- ('023-452-**69','Michael Valdemar', 809-325-0099),
- ('023-485-**82','Bladimir Aquino', 809-456-3215),
- ('406-2568-**52','Elizabhet Vasquez', 829-846-2653),
- ('406-0235-**45','Maria Pinmentel', 849-256-8575),
- ('023-4582-**11','Ana Esther Peralta',809-562-9686);
-
--- Aca es para la consulta de tabla relacionadas
+-- Consulta de tablas relacionadas
 SELECT 
     MIEMBRO.nombre_completo,
-    CLASE.Nombre_clase,
+    CLASE.nombre_clase,
     CLASE.dia_semana,
     CLASE.horario
 FROM MIEMBRO
 INNER JOIN INSCRIPCION 
-    ON MIEMBRO.Cedula = INSCRIPCION.Cedula
+    ON MIEMBRO.cedula = INSCRIPCION.cedula
 INNER JOIN CLASE 
     ON INSCRIPCION.clase_id = CLASE.clase_id;
+
